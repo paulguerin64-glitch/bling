@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bowling 3D Ultra-Réaliste</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+        "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loader">
+    <div class="loader-content">
+      <h1>BOWLING 3D</h1>
+      <div class="spinner"></div>
+      <p id="loader-text">Chargement de la piste...</p>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <!-- Tableau de score -->
+    <div id="scoreboard">
+      <div class="scoreboard-title">TABLEAU DE SCORE</div>
+      <table id="score-table">
+        <thead>
+          <tr id="frames-header"></tr>
+        </thead>
+        <tbody>
+          <tr id="rolls-row"></tr>
+          <tr id="totals-row"></tr>
+        </tbody>
+      </table>
+      <div class="game-info">
+        <span>Frame : <strong id="current-frame">1</strong>/10</span>
+        <span>Lancer : <strong id="current-roll">1</strong></span>
+        <span>Score : <strong id="total-score">0</strong></span>
+      </div>
+    </div>
+
+    <!-- Indicateur de puissance -->
+    <div id="power-meter">
+      <div class="meter-label">PUISSANCE</div>
+      <div class="meter-container">
+        <div id="power-bar"></div>
+      </div>
+      <div class="meter-value" id="power-value">0%</div>
+    </div>
+
+    <!-- Indicateur d'effet -->
+    <div id="spin-meter">
+      <div class="meter-label">EFFET</div>
+      <div class="meter-container horizontal">
+        <div id="spin-marker"></div>
+      </div>
+      <div class="meter-labels">
+        <span>← Gauche</span>
+        <span>Droite →</span>
+      </div>
+    </div>
+
+    <!-- Instructions -->
+    <div id="instructions">
+      <div class="instr-title">COMMANDES</div>
+      <div class="instr-row"><kbd>←</kbd><kbd>→</kbd> Visée</div>
+      <div class="instr-row"><kbd>A</kbd><kbd>D</kbd> Effet</div>
+      <div class="instr-row"><kbd>ESPACE</kbd> Charger / Lancer</div>
+      <div class="instr-row"><kbd>C</kbd> Caméra</div>
+      <div class="instr-row"><kbd>R</kbd> Reset frame</div>
+    </div>
+
+    <!-- Boutons -->
+    <div id="controls-buttons">
+      <button id="btn-camera">Vue Caméra (C)</button>
+      <button id="btn-reset">Nouvelle Partie</button>
+    </div>
+
+    <!-- Message en jeu -->
+    <div id="game-message" class="hidden"></div>
+
+    <!-- Mire -->
+    <div id="aim-info">
+      <div>Visée : <span id="aim-angle">0°</span></div>
+      <div>Effet : <span id="spin-value">0</span></div>
+    </div>
+  </div>
+
+  <!-- Indicateur de phase -->
+  <div id="phase-indicator" class="hidden"></div>
+
+  <canvas id="canvas"></canvas>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
